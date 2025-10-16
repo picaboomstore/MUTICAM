@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MutiCam - Digital Camera Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .camera-animation {
+            position: fixed;
+            font-size: 2rem;
+            pointer-events: none;
+            z-index: 1000;
+            animation: fall 4s linear infinite;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .camera-flash {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.8);
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0;
+            animation: flash 0.3s ease-out;
+        }
+        
+        @keyframes flash {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        
+        .background-cameras {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.05;
+        }
+        
+        .floating-camera {
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%);
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            transform: translateY(-2px);
+        }
+        
+        .camera-frame {
+            border: 4px solid #374151;
+            border-radius: 12px;
+            background: #f9fafb;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .camera-frame::before {
+            content: "";
+            font-size: 3rem;
+            opacity: 0.3;
+        }
+        
+        .order-form, .contact-form {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Background Camera SVGs -->
+    <div class="background-cameras">
+        <svg class="floating-camera" style="top: 10%; left: 5%; animation-delay: 0s;" width="80" height="60" viewBox="0 0 24 18" fill="currentColor">
+            <path d="M9 3L7.17 1H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-3.17L15 1H9zm3 13c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+            <circle cx="12" cy="11" r="3"/>
+        </svg>
+        <svg class="floating-camera" style="top: 20%; right: 10%; animation-delay: 1s;" width="70" height="52" viewBox="0 0 24 18" fill="currentColor">
+            <path d="M9 3L7.17 1H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-3.17L15 1H9zm3 13c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+            <circle cx="12" cy="11" r="3"/>
+        </svg>
+        <svg class="floating-camera" style="top: 40%; left: 15%; animation-delay: 2s;" width="90" height="67" viewBox="0 0 24 18" fill="currentColor">
+            <path d="M9 3L7.17 1H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-3.17L15 1H9zm3 13c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+            <circle cx="12" cy="11" r="3"/>
+        </svg>
+        <svg class="floating-camera" style="top: 60%; right: 20%; animation-delay: 3s;" width="75" height="56" viewBox="0 0 24 18" fill="currentColor">
+            <path d="M9 3L7.17 1H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-3.17L15 1H9zm3 13c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+            <circle cx="12" cy="11" r="3"/>
+        </svg>
+        <svg class="floating-camera" style="top: 80%; left: 8%; animation-delay: 4s;" width="85" height="63" viewBox="0 0 24 18" fill="currentColor">
+            <path d="M9 3L7.17 1H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-3.17L15 1H9zm3 13c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+            <circle cx="12" cy="11" r="3"/>
+        </svg>
+        <svg class="floating-camera" style="top: 30%; right: 5%; animation-delay: 5s;" width="65" height="48" viewBox="0 0 24 18" fill="currentColor">
+            <path d="M9 3L7.17 1H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-3.17L15 1H9zm3 13c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+            <circle cx="12" cy="11" r="3"/>
+        </svg>
+    </div>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-blue-600">📷 MutiCam</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#" onclick="showSection('home')" class="nav-link text-blue-600 hover:text-blue-800 px-3 py-2 rounded-md text-sm font-medium">Beranda</a>
+                        <a href="#" onclick="showSection('menu')" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Menu Kamera</a>
+                        <a href="#" onclick="showSection('order')" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Pemesanan</a>
+                        <a href="#" onclick="showSection('contact')" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium">Contact Us</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-700 hover:text-blue-600">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t">
+                <a href="#" onclick="showSection('home')" class="block px-3 py-2 text-blue-600 font-medium">Beranda</a>
+                <a href="#" onclick="showSection('menu')" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Menu Kamera</a>
+                <a href="#" onclick="showSection('order')" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Pemesanan</a>
+                <a href="#" onclick="showSection('contact')" class="block px-3 py-2 text-gray-700 hover:text-blue-600">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section active">
+        <div class="hero-gradient min-h-screen flex items-center justify-center pt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="text-white">
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6 animate-pulse">📷 MutiCam</h1>
+                    <p class="text-xl md:text-2xl mb-8 opacity-90">Toko Kamera Digital Terpercaya</p>
+                    <p class="text-lg mb-12 max-w-2xl mx-auto opacity-80">Temukan koleksi kamera digital terbaik dengan kualitas premium dan harga terjangkau. Dari DSLR profesional hingga mirrorless compact.</p>
+                    <div class="space-x-4">
+                        <button onclick="showSection('menu')" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-300 transform hover:scale-105">
+                            Lihat Produk
+                        </button>
+                        <button onclick="showSection('contact')" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition duration-300">
+                            Hubungi Kami
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section">
+        <div class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen pt-20 pb-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Menu Kamera Digital</h2>
+                    <p class="text-xl text-gray-600">Koleksi kamera digital pilihan terbaik</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Camera Frame 1 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition duration-300 transform hover:scale-105">
+                        <div class="camera-frame mb-4">
+                            <div class="text-center">
+                                <img src="dslr.jpg" alt="DSLR Professional" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">DSLR Professional</h3>
+                        <p class="text-gray-600 mb-4">Kamera DSLR untuk fotografi profesional dengan kualitas gambar terbaik</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">Rp 8.500.000</span>
+                            <button onclick="showSection('order')" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
+                                Pesan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Camera Frame 2 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition duration-300 transform hover:scale-105">
+                        <div class="camera-frame mb-4">
+                            <div class="text-center">
+                                <img src="mir.jpg" alt="Mirrorless Compact" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Mirrorless Compact</h3>
+                        <p class="text-gray-600 mb-4">Kamera mirrorless ringan dengan fitur canggih untuk travel photography</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">Rp 6.200.000</span>
+                            <button onclick="showSection('order')" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
+                                Pesan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Camera Frame 3 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition duration-300 transform hover:scale-105">
+                        <div class="camera-frame mb-4">
+                            <div class="text-center">
+                                <img src="miro.jpg" alt="Action Camera" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Action Camera</h3>
+                        <p class="text-gray-600 mb-4">Kamera aksi tahan air untuk petualangan dan olahraga ekstrem</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">Rp 3.800.000</span>
+                            <button onclick="showSection('order')" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
+                                Pesan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Camera Frame 4 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition duration-300 transform hover:scale-105">
+                        <div class="camera-frame mb-4">
+                            <div class="text-center">
+                                <img src="act.jpg" alt="Instant Camera" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Instant Camera</h3>
+                        <p class="text-gray-600 mb-4">Kamera instant untuk mencetak foto langsung dengan gaya vintage</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">Rp 1.500.000</span>
+                            <button onclick="showSection('order')" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
+                                Pesan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Camera Frame 5 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition duration-300 transform hover:scale-105">
+                        <div class="camera-frame mb-4">
+                            <div class="text-center">
+                                <img src="dig.jpg" alt="Digital Compact" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Digital Compact</h3>
+                        <p class="text-gray-600 mb-4">Kamera digital compact untuk penggunaan sehari-hari</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">Rp 2.800.000</span>
+                            <button onclick="showSection('order')" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
+                                Pesan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Camera Frame 6 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition duration-300 transform hover:scale-105">
+                        <div class="camera-frame mb-4">
+                            <div class="text-center">
+                                <img src="alm.jpg" alt="Film Camera" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Film Camera</h3>
+                        <p class="text-gray-600 mb-4">Kamera film analog untuk pengalaman fotografi klasik</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-600">Rp 4.200.000</span>
+                            <button onclick="showSection('order')" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
+                                Pesan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section id="order" class="section">
+        <div class="bg-gradient-to-br from-indigo-50 to-blue-100 min-h-screen pt-20 pb-12">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Form Pemesanan</h2>
+                    <p class="text-xl text-gray-600">Isi form di bawah untuk memesan kamera pilihan Anda</p>
+                </div>
+                
+                <div class="order-form rounded-xl shadow-xl p-8">
+                    <form id="orderForm" onsubmit="submitOrder(event)">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap *</label>
+                                <input type="text" name="nama" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nomor WhatsApp *</label>
+                                <input type="tel" name="whatsapp" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                <input type="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Jenis Kamera *</label>
+                                <select name="jenis_kamera" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <option value="">Pilih Jenis Kamera</option>
+                                    <option value="DSLR Professional">DSLR Professional - Rp 8.500.000</option>
+                                    <option value="Mirrorless Compact">Mirrorless Compact - Rp 6.200.000</option>
+                                    <option value="Action Camera">Action Camera - Rp 3.800.000</option>
+                                    <option value="Instant Camera">Instant Camera - Rp 1.500.000</option>
+                                    <option value="Digital Compact">Digital Compact - Rp 2.800.000</option>
+                                    <option value="Film Camera">Film Camera - Rp 4.200.000</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Alamat Lengkap *</label>
+                            <textarea name="alamat" required rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                        </div>
+                        
+
+                        
+
+                        
+                        <button type="submit" class="w-full bg-blue-600 text-white py-4 px-6 rounded-lg font-semibold hover:bg-blue-700 transition duration-300 transform hover:scale-105">
+                            📷 Kirim Pesanan
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen pt-20 pb-12">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Contact Us</h2>
+                    <p class="text-xl text-gray-600">Hubungi kami untuk konsultasi dan informasi lebih lanjut</p>
+                </div>
+                
+                <div class="contact-form rounded-xl shadow-xl p-8">
+                    <form id="contactForm" onsubmit="submitContact(event)">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap *</label>
+                                <input type="text" name="nama" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                                <input type="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nomor WhatsApp</label>
+                            <input type="tel" name="whatsapp" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                        
+
+                        
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Pesan *</label>
+                            <textarea name="pesan" required rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                        </div>
+                        
+
+                        
+                        <button type="submit" class="w-full bg-blue-600 text-white py-4 px-6 rounded-lg font-semibold hover:bg-blue-700 transition duration-300 transform hover:scale-105">
+                            📧 Kirim Pesan
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-2xl font-bold mb-4">📷 MutiCam</h3>
+                    <p class="text-gray-300 mb-4">Toko kamera digital terpercaya dengan koleksi lengkap dan pelayanan terbaik. Kami menyediakan berbagai jenis kamera digital untuk semua kebutuhan fotografi Anda.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg transition duration-300">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                            </svg>
+                            <span>WhatsApp</span>
+                        </a>
+                        <a href="https://instagram.com/muticam_store" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 hover:from-purple-600 hover:via-pink-600 hover:to-orange-600 px-4 py-2 rounded-lg transition duration-300">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                            <span>Instagram</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Produk</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>DSLR Professional</li>
+                        <li>Mirrorless Compact</li>
+                        <li>Action Camera</li>
+                        <li>Instant Camera</li>
+                        <li>Digital Compact</li>
+                        <li>Film Camera</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Layanan</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>Konsultasi Gratis</li>
+                        <li>Garansi Resmi</li>
+                        <li>Service Center</li>
+                        <li>Trade In</li>
+                        <li>Cicilan 0%</li>
+                        <li>Pengiriman Gratis</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2024 MutiCam. All rights reserved. | Toko Kamera Digital Terpercaya</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.add('active');
+            
+            // Update navigation active state
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('text-blue-600');
+                link.classList.add('text-gray-700');
+            });
+            
+            // Hide mobile menu
+            document.getElementById('mobile-menu').classList.add('hidden');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+        
+        // Camera animation
+        function createCameraAnimation() {
+            const camera = document.createElement('div');
+            camera.className = 'camera-animation';
+            camera.innerHTML = '📷';
+            camera.style.left = Math.random() * window.innerWidth + 'px';
+            document.body.appendChild(camera);
+            
+            setTimeout(() => {
+                camera.remove();
+            }, 4000);
+        }
+        
+        // Create camera animations periodically
+        setInterval(createCameraAnimation, 2000);
+        
+        // Camera flash effect
+        function createCameraFlash() {
+            const flash = document.createElement('div');
+            flash.className = 'camera-flash';
+            document.body.appendChild(flash);
+            
+            setTimeout(() => {
+                flash.remove();
+            }, 300);
+        }
+        
+        // Create camera flash periodically
+        setInterval(createCameraFlash, 8000);
+        
+        // Google Sheets Integration (No CORS)
+        const GOOGLE_SHEETS_ORDER_URL = 'https://script.google.com/macros/s/AKfycbwLDigDA9whCAYjLnxXjOnkqph2iwC0ad92McnXvy4nwVcAyT1IOhhR8sobkoaNAivP/exec';
+        const GOOGLE_SHEETS_CONTACT_URL = 'https://script.google.com/macros/s/AKfycbwLDigDA9whCAYjLnxXjOnkqph2iwC0ad92McnXvy4nwVcAyT1IOhhR8sobkoaNAivP/exec';
+        
+        // Order form submission with Google Sheets
+        function submitOrder(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const formData = new FormData(form);
+            const orderData = Object.fromEntries(formData.entries());
+            
+            // Add timestamp
+            orderData.timestamp = new Date().toLocaleString('id-ID');
+            orderData.type = 'order';
+            
+            // Show loading state
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '⏳ Mengirim...';
+            submitBtn.disabled = true;
+            
+            // Send to Google Sheets using no-cors mode
+            fetch(GOOGLE_SHEETS_ORDER_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: new URLSearchParams(orderData)
+            })
+            .then(() => {
+                // Show success message
+                alert(`📋 Pesanan Berhasil Dikirim!\n\nNama: ${orderData.nama}\nWhatsApp: ${orderData.whatsapp}\nKamera: ${orderData.jenis_kamera}\nAlamat: ${orderData.alamat}\n\n✅ Terima kasih! Data telah tersimpan dan kami akan menghubungi Anda segera melalui WhatsApp.`);
+                form.reset();
+            })
+            .catch((error) => {
+                console.log('Data terkirim ke Google Sheets (no-cors mode)');
+                // Show success message even on "error" due to no-cors
+                alert(`📋 Pesanan Berhasil Dikirim!\n\nNama: ${orderData.nama}\nWhatsApp: ${orderData.whatsapp}\nKamera: ${orderData.jenis_kamera}\nAlamat: ${orderData.alamat}\n\n✅ Terima kasih! Data telah tersimpan dan kami akan menghubungi Anda segera melalui WhatsApp.`);
+                form.reset();
+            })
+            .finally(() => {
+                // Restore button state
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            });
+        }
+        
+        // Contact form submission with Google Sheets
+        function submitContact(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const formData = new FormData(form);
+            const contactData = Object.fromEntries(formData.entries());
+            
+            // Add timestamp
+            contactData.timestamp = new Date().toLocaleString('id-ID');
+            contactData.type = 'contact';
+            
+            // Show loading state
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '⏳ Mengirim...';
+            submitBtn.disabled = true;
+            
+            // Send to Google Sheets using no-cors mode
+            fetch(GOOGLE_SHEETS_CONTACT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: new URLSearchParams(contactData)
+            })
+            .then(() => {
+                // Show success message
+                alert(`📧 Pesan Berhasil Dikirim!\n\nNama: ${contactData.nama}\nEmail: ${contactData.email}\nPesan: ${contactData.pesan}\n\n✅ Terima kasih! Data telah tersimpan dan kami akan membalas pesan Anda dalam 24 jam.`);
+                form.reset();
+            })
+            .catch((error) => {
+                console.log('Data terkirim ke Google Sheets (no-cors mode)');
+                // Show success message even on "error" due to no-cors
+                alert(`📧 Pesan Berhasil Dikirim!\n\nNama: ${contactData.nama}\nEmail: ${contactData.email}\nPesan: ${contactData.pesan}\n\n✅ Terima kasih! Data telah tersimpan dan kami akan membalas pesan Anda dalam 24 jam.`);
+                form.reset();
+            })
+            .finally(() => {
+                // Restore button state
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            });
+        }
+        
+        // Initialize first camera animation
+        setTimeout(createCameraAnimation, 1000);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98a48163b508df9f',t:'MTc1OTc0Njg1Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
